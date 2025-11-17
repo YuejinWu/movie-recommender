@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}登录 - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+            <div class="card shadow border-0" style="border-radius: 16px; overflow: hidden;">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0">用户登录</h2>
+                </div>
+                
+                <div class="card-body p-5">
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="username" class="form-label">用户名</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <input type="text" class="form-control" id="username" name="username" placeholder="请输入用户名" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="form-label">密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="mdi mdi-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="请输入密码" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 py-2 mt-4">
+                            登录
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="card-footer bg-white text-center py-3">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <span class="text-muted me-2">还没有账号？</span>
+                        <a href="{% url 'users:register' %}" class="text-primary">立即注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
